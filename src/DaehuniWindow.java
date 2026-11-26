@@ -11,7 +11,6 @@ import javax.swing.JPanel;
 import javax.swing.JTextArea;
 import javax.swing.SwingUtilities;
 import javax.swing.border.EmptyBorder;
-
 /**
  * 대훈이의 고민 해결소 화면 버전.
  * 고민을 적고 엔터를 치거나 '물어보기'를 누르면 대훈이가 대답한다.

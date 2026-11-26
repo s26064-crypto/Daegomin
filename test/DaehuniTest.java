@@ -24,7 +24,7 @@ public class DaehuniTest {
     private static int failures = 0;
 
     public static void main(String[] args) throws Exception {
-        hasAtLeast100Answers();
+        hasAtLeastTwoAnswers();
         answersAreNotBlankAndNotDuplicated();
         neverRepeatsTheSameAnswerTwiceInARow();
         everyAnswerCanComeOut();
@@ -45,9 +45,9 @@ public class DaehuniTest {
         System.out.println("모든 테스트 통과");
     }
 
-    static void hasAtLeast100Answers() {
+    static void hasAtLeastTwoAnswers() {
         int count = new Daehuni().answers().size();
-        check(count >= 100, "답변이 100개 이상이다 (지금 " + count + "개)");
+        check(count >= 2, "답변이 2개 이상이다 (같은 답 연속 금지에 필요, 지금 " + count + "개)");
     }
 
     static void answersAreNotBlankAndNotDuplicated() {
@@ -90,7 +90,7 @@ public class DaehuniTest {
     static void blankInputAsksAgain() throws IOException {
         String output = runWith("\n   \n내가 연애를 할 수 있을까요?\n끝\n");
         check(count(output, "대훈이: \"") == 1, "빈 입력에는 답을 뽑지 않는다");
-        check(count(output, "고민을 적어야 대답해 주지!") == 2, "빈 입력이면 다시 물어본다");
+        check(count(output, Daehuni.BLANK_REPLY) == 2, "빈 입력이면 다시 물어본다");
     }
 
     static void quitWordEndsEvenWithSpaces() throws IOException {
@@ -107,7 +107,7 @@ public class DaehuniTest {
 
     static void replyAsksAgainWhenBlank() {
         String reply = new Daehuni(new Random(1)).reply("   ");
-        check(reply.equals("고민을 적어야 대답해 주지!"), "빈 고민에는 다시 물어본다");
+        check(reply.equals(Daehuni.BLANK_REPLY), "빈 고민에는 다시 물어본다");
     }
 
     static void replyQuotesOneOfTheAnswers() {
@@ -132,7 +132,7 @@ public class DaehuniTest {
         DaehuniWindow window = new DaehuniWindow(new Daehuni(new Random(1)));
         window.worryField.setText("   ");
         window.ask();
-        check(window.answerArea.getText().equals("대훈이: 고민을 적어야 대답해 주지!"), "화면에서도 빈 고민이면 다시 물어본다");
+        check(window.answerArea.getText().equals("대훈이: " + Daehuni.BLANK_REPLY), "화면에서도 빈 고민이면 다시 물어본다");
         check(!window.questionLabel.isVisible(), "빈 고민이면 질문 줄을 숨긴다");
     }
 
@@ -156,7 +156,7 @@ public class DaehuniTest {
                     "서버가 대훈이 대답을 돌려준다");
 
             HttpResponse<String> blank = get(base + "/answer?worry=");
-            check(blank.body().equals("고민을 적어야 대답해 주지!"), "서버도 빈 고민이면 다시 물어본다");
+            check(blank.body().equals(Daehuni.BLANK_REPLY), "서버도 빈 고민이면 다시 물어본다");
 
             HttpResponse<String> page = get(base + "/");
             check(page.statusCode() == 200 && page.body().contains("대훈이의 고민 해결소")

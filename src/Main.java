@@ -41,7 +41,7 @@ public class Main {
         }
 
         out.println();
-        out.println("대훈이: 다음에 또 고민 생기면 와! 뿡!");
+        out.println("대훈이: 다음에 또 고민 생기면 와!");
     }
 
     /**
