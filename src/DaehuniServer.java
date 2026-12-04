@@ -18,7 +18,7 @@ import java.util.Map;
  *       java -cp out DaehuniServer 9000     → 포트 바꾸기
  *       java -cp out DaehuniServer 8080 C:\경로\web → web 폴더 위치 직접 알려 주기
  */
-public class DaehuniServer {
+public class DaehuniServer implements Screen {
 
     /** 브라우저에 보여 줄 수 있는 파일. 여기 없는 주소는 전부 404. */
     private record WebFile(String name, String contentType) {
@@ -31,10 +31,13 @@ public class DaehuniServer {
     );
 
     private final HttpServer server;
+    private final int port;
+    private final Path webDir;
 
     DaehuniServer(int port, Path webDir, Daehuni daehuni) throws IOException {
-        // 내 컴퓨터(localhost)에서만 접속할 수 있게 연다
-        server = HttpServer.create(new InetSocketAddress(InetAddress.getLoopbackAddress(), port), 0);
+        this.port = port;
+        this.webDir = webDir;
+        server = HttpServer.create();
 
         // 대답: /answer?worry=고민 → "대훈이의 대답"
         server.createContext("/answer", exchange -> {
@@ -53,7 +56,21 @@ public class DaehuniServer {
         });
     }
 
-    void start() {
+    @Override
+    public void open() throws IOException {
+        if (!Files.isDirectory(webDir)) {
+            System.out.println("web 폴더를 찾을 수 없어요: " + webDir.toAbsolutePath());
+            System.out.println("프로젝트 폴더에서 실행하거나, web 폴더 위치를 두 번째 값으로 알려 주세요.");
+            return;
+        }
+        start();
+        System.out.println("대훈이의 고민 해결소 사이트가 열렸어요: http://localhost:" + port());
+        System.out.println("끄려면 Ctrl+C");
+    }
+
+    void start() throws IOException {
+        // 내 컴퓨터(localhost)에서만 접속할 수 있게 연다
+        server.bind(new InetSocketAddress(InetAddress.getLoopbackAddress(), port), 0);
         server.start();
     }
 
@@ -90,16 +107,6 @@ public class DaehuniServer {
     public static void main(String[] args) throws IOException {
         int port = args.length > 0 ? Integer.parseInt(args[0]) : 8080;
         Path webDir = args.length > 1 ? Path.of(args[1]) : Path.of("web");
-
-        if (!Files.isDirectory(webDir)) {
-            System.out.println("web 폴더를 찾을 수 없어요: " + webDir.toAbsolutePath());
-            System.out.println("프로젝트 폴더에서 실행하거나, web 폴더 위치를 두 번째 값으로 알려 주세요.");
-            return;
-        }
-
-        DaehuniServer server = new DaehuniServer(port, webDir, new Daehuni());
-        server.start();
-        System.out.println("대훈이의 고민 해결소 사이트가 열렸어요: http://localhost:" + server.port());
-        System.out.println("끄려면 Ctrl+C");
+        new DaehuniServer(port, webDir, new Daehuni()).open();
     }
 }

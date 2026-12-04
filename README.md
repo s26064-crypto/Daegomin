@@ -19,6 +19,14 @@ JDK 17 이상이 필요해요. 먼저 컴파일하고:
 javac -d out src/*.java
 ```
 
+`Main`을 실행하고 번호로 화면을 골라요. (1 콘솔, 2 창, 3 사이트)
+
+```bash
+java -cp out Main
+```
+
+콘솔 버전은 `끝`을 입력하면 끝나요. 창과 사이트는 아래처럼 바로 켤 수도 있어요.
+
 **사이트 버전:** 프로젝트 폴더에서 서버를 켜고, 브라우저로 http://localhost:8080 에 들어가요. 끄려면 `Ctrl+C`.
 
 ```bash
@@ -33,11 +41,14 @@ java -cp out DaehuniServer
 java -cp out DaehuniWindow
 ```
 
-**콘솔 버전:** `끝`을 입력하면 끝나요.
+## 객체 지향을 쓴 곳
 
-```bash
-java -cp out Main
-```
+| 개념 | 쓴 곳 |
+|------|-------|
+| 객체, 캡슐화 | `Daehuni`: 답변 목록과 방금 나온 번호를 `private`으로 숨기고 `reply()`로만 물어봐요 |
+| 상속, 오버라이딩 | `RoundButton extends JButton`: 버튼 기능은 물려받고 `paintComponent()`만 다시 써서 둥글게 그려요 |
+| 인터페이스 | `Screen`: 콘솔, 창, 사이트가 모두 지켜야 하는 `open()` 약속 |
+| 다형성 | `Main`: 어떤 화면을 골라도 `screen.open()` 한 줄로 열어요 |
 
 ## 테스트
 
@@ -56,6 +67,8 @@ java -cp out DaehuniTest
 | `src/RoundButton.java` | 알약 모양 둥근 버튼 |
 | `src/RoundTextField.java` | 알약 모양 입력칸 (예시 문구, 클릭하면 파란 테두리) |
 | `src/RoundPanel.java` | 대답이 들어가는 둥근 카드 |
-| `src/Main.java` | 콘솔 버전: 고민을 입력받고 대훈이 답을 출력하는 반복 |
+| `src/Main.java` | 시작하는 곳: 번호로 화면을 골라서 연다 |
+| `src/Screen.java` | 세 화면이 구현하는 인터페이스 |
+| `src/DaehuniConsole.java` | 콘솔 버전: 고민을 입력받고 대훈이 답을 출력하는 반복 |
 | `src/Daehuni.java` | 답변 목록, 랜덤 뽑기, 고민에 대한 대답 |
 | `test/DaehuniTest.java` | JUnit 없이 돌아가는 테스트 |

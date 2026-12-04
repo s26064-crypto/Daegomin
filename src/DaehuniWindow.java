@@ -16,7 +16,7 @@ import javax.swing.border.EmptyBorder;
  * 고민을 적고 엔터를 치거나 '물어보기'를 누르면 대훈이가 대답한다.
  * 실행: java -cp out DaehuniWindow
  */
-public class DaehuniWindow extends JPanel {
+public class DaehuniWindow extends JPanel implements Screen {
 
     // 글꼴과 색 (윈도우에 '맑은 고딕'이 없으면 기본 글꼴로 바뀐다)
     private static final String FONT = "Malgun Gothic";
@@ -116,16 +116,20 @@ public class DaehuniWindow extends JPanel {
         repaint();
     }
 
-    public static void main(String[] args) {
+    @Override
+    public void open() {
         SwingUtilities.invokeLater(() -> {
-            DaehuniWindow content = new DaehuniWindow(new Daehuni());
             JFrame frame = new JFrame("대훈이의 고민 해결소");
             frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-            frame.setContentPane(content);
+            frame.setContentPane(this);
             frame.setSize(580, 400);
             frame.setLocationRelativeTo(null);
             frame.setVisible(true);
-            content.worryField.requestFocusInWindow();
+            worryField.requestFocusInWindow();
         });
+    }
+
+    public static void main(String[] args) {
+        new DaehuniWindow(new Daehuni()).open();
     }
 }

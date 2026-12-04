@@ -37,6 +37,7 @@ public class DaehuniTest {
         windowAsksAgainOnBlank();
         serverReadsTheWorryFromTheAddress();
         serverAnswersOverHttp();
+        mainPicksTheScreenByNumber();
 
         if (failures > 0) {
             System.out.println("실패한 테스트: " + failures + "개");
@@ -171,6 +172,15 @@ public class DaehuniTest {
         }
     }
 
+    static void mainPicksTheScreenByNumber() throws IOException {
+        BufferedReader in = new BufferedReader(new StringReader(""));
+        Daehuni daehuni = new Daehuni(new Random(1));
+        check(Main.pick("1", in, daehuni) instanceof DaehuniConsole, "1번을 고르면 콘솔 화면이다");
+        check(Main.pick("2", in, daehuni) instanceof DaehuniWindow, "2번을 고르면 창 화면이다");
+        check(Main.pick("3", in, daehuni) instanceof DaehuniServer, "3번을 고르면 사이트 화면이다");
+        check(Main.pick("4", in, daehuni) == null, "없는 번호를 고르면 화면이 없다");
+    }
+
     private static HttpResponse<String> get(String url) throws Exception {
         HttpRequest request = HttpRequest.newBuilder(URI.create(url)).build();
         return HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
@@ -179,7 +189,8 @@ public class DaehuniTest {
     private static String runWith(String input) throws IOException {
         ByteArrayOutputStream bytes = new ByteArrayOutputStream();
         PrintStream out = new PrintStream(bytes, true, StandardCharsets.UTF_8);
-        Main.run(new BufferedReader(new StringReader(input)), out, new Daehuni(new Random(1)));
+        Screen screen = new DaehuniConsole(new BufferedReader(new StringReader(input)), out, new Daehuni(new Random(1)));
+        screen.open();
         return bytes.toString(StandardCharsets.UTF_8);
     }
 
