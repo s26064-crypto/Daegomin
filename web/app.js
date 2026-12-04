@@ -21,7 +21,7 @@ form.addEventListener("submit", async (event) => {
     const response = await fetch("/answer?worry=" + encodeURIComponent(worry));
     reply = await response.text();
   } catch {
-    reply = "서버가 꺼져 있어. DaehuniServer를 먼저 실행해 줘!";
+    reply = "서버가 꺼져 있어. Main을 먼저 실행해 줘!";
   }
 
   question.hidden = worry === "";

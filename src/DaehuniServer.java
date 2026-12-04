@@ -11,14 +11,14 @@ import java.nio.file.Path;
 import java.util.Map;
 
 /**
- * 대훈이의 고민 해결소 사이트 버전 (자바 웹 서버).
+ * 대훈이의 고민 해결소 사이트 (자바 웹 서버).
  * 화면(web 폴더의 HTML, CSS, JS)을 보여 주고, 대답은 자바(Daehuni)가 골라서 돌려준다.
  *
  * 실행: java -cp out DaehuniServer          → http://localhost:8080
  *       java -cp out DaehuniServer 9000     → 포트 바꾸기
  *       java -cp out DaehuniServer 8080 C:\경로\web → web 폴더 위치 직접 알려 주기
  */
-public class DaehuniServer implements Screen {
+public class DaehuniServer {
 
     /** 브라우저에 보여 줄 수 있는 파일. 여기 없는 주소는 전부 404. */
     private record WebFile(String name, String contentType) {
@@ -56,8 +56,8 @@ public class DaehuniServer implements Screen {
         });
     }
 
-    @Override
-    public void open() throws IOException {
+    /** 사이트를 열고 주소를 알려 준다. */
+    void open() throws IOException {
         if (!Files.isDirectory(webDir)) {
             System.out.println("web 폴더를 찾을 수 없어요: " + webDir.toAbsolutePath());
             System.out.println("프로젝트 폴더에서 실행하거나, web 폴더 위치를 두 번째 값으로 알려 주세요.");
