@@ -14,9 +14,9 @@ public class DaehuniConsole implements Screen {
 
     private final BufferedReader in;
     private final PrintStream out;
-    private final Daehuni daehuni;
+    private final Counselor daehuni;
 
-    DaehuniConsole(BufferedReader in, PrintStream out, Daehuni daehuni) {
+    DaehuniConsole(BufferedReader in, PrintStream out, Counselor daehuni) {
         this.in = in;
         this.out = out;
         this.daehuni = daehuni;

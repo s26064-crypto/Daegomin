@@ -12,6 +12,7 @@ public class Main {
     public static void main(String[] args) throws IOException {
         BufferedReader in = new BufferedReader(new InputStreamReader(System.in, DaehuniConsole.inputCharset()));
 
+        Counselor daehuni = new Daehuni(); // 상담사 자리에 대훈이를 넣는다
         Screen screen = null;
         while (screen == null) {
             System.out.print("화면을 골라 줘 (1 콘솔, 2 창, 3 사이트) > ");
@@ -19,13 +20,13 @@ public class Main {
             if (number == null) { // Ctrl+Z 등으로 입력이 끝난 경우
                 return;
             }
-            screen = pick(number.strip(), in, new Daehuni());
+            screen = pick(number.strip(), in, daehuni);
         }
         screen.open(); // 어떤 화면이든 여는 방법은 똑같다
     }
 
     /** 번호에 맞는 화면을 만든다. 없는 번호면 null. */
-    static Screen pick(String number, BufferedReader in, Daehuni daehuni) throws IOException {
+    static Screen pick(String number, BufferedReader in, Counselor daehuni) throws IOException {
         return switch (number) {
             case "1" -> new DaehuniConsole(in, System.out, daehuni);
             case "2" -> new DaehuniWindow(daehuni);

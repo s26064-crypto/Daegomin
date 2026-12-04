@@ -33,9 +33,9 @@ public class DaehuniWindow extends JPanel implements Screen {
     final JLabel questionLabel = new JLabel();
     final JTextArea answerArea = new JTextArea("대훈이: 무슨 고민 있어? 적어 봐!");
 
-    private final Daehuni daehuni;
+    private final Counselor daehuni;
 
-    DaehuniWindow(Daehuni daehuni) {
+    DaehuniWindow(Counselor daehuni) {
         this.daehuni = daehuni;
 
         setLayout(new BorderLayout(0, 18));

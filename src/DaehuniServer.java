@@ -34,7 +34,7 @@ public class DaehuniServer implements Screen {
     private final int port;
     private final Path webDir;
 
-    DaehuniServer(int port, Path webDir, Daehuni daehuni) throws IOException {
+    DaehuniServer(int port, Path webDir, Counselor daehuni) throws IOException {
         this.port = port;
         this.webDir = webDir;
         server = HttpServer.create();

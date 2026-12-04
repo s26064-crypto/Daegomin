@@ -1,12 +1,8 @@
 import java.util.List;
 import java.util.Random;
-import java.util.Scanner;
 
 // 질문에 대한 답
-public class Daehuni {
-
-    // 고민을 안 적고 냈을 때 하는 말 (테스트도 이 값을 쓴다)
-    static final String BLANK_REPLY = "고민을 적어줘";
+public class Daehuni extends Friend implements Counselor {
 
     private static final List<String> ANSWERS = List.of(
             "된다. 무조건 잘 될거야.",
@@ -101,14 +97,8 @@ public class Daehuni {
         this.random = random;
     }
 
-    // 사용자가 질문을 하지 않고 공백으로 내는걸 방지하는 예외처리
-    public String reply(String worry) {
-        if (worry == null || worry.isBlank()) {
-            return BLANK_REPLY;
-        }
-        return "\"" + answer() + "\"";
-    }
     // 계속해서 중복된 답이 나올 수 있으므로 같은 답이 연속으로 나오지 않게 하는 코드
+    @Override
     public String answer() {
         int index;
         do {

@@ -45,7 +45,15 @@ java -cp out DaehuniWindow
 
 | 개념 | 쓴 곳 |
 |------|-------|
-| 객체, 캡슐화 | `Daehuni`: 답변 목록과 방금 나온 번호를 `private`으로 숨기고 `reply()`로만 물어봐요 |
+| 객체, 캡슐화 | `Daehuni`: 답변 목록과 방금 나온 번호를 `private`으로 숨겨요 |
+| 상속 | `Daehuni extends Friend`: 빈칸 검사와 `reply()`는 `Friend`한테 물려받아요 |
+| 인터페이스 | `Daehuni implements Counselor`: 고민을 들으면 `reply()`로 대답한다는 약속. 세 화면은 이 약속만 알아요 |
+| 다형성, 오버라이딩 | `Friend`는 `answer()`를 부르기만 하고, 실제로는 `Daehuni`가 오버라이딩한 `answer()`가 실행돼요 |
+
+화면 쪽에도 썼어요.
+
+| 개념 | 쓴 곳 |
+|------|-------|
 | 상속, 오버라이딩 | `RoundButton extends JButton`: 버튼 기능은 물려받고 `paintComponent()`만 다시 써서 둥글게 그려요 |
 | 인터페이스 | `Screen`: 콘솔, 창, 사이트가 모두 지켜야 하는 `open()` 약속 |
 | 다형성 | `Main`: 어떤 화면을 골라도 `screen.open()` 한 줄로 열어요 |
@@ -70,5 +78,7 @@ java -cp out DaehuniTest
 | `src/Main.java` | 시작하는 곳: 번호로 화면을 골라서 연다 |
 | `src/Screen.java` | 세 화면이 구현하는 인터페이스 |
 | `src/DaehuniConsole.java` | 콘솔 버전: 고민을 입력받고 대훈이 답을 출력하는 반복 |
-| `src/Daehuni.java` | 답변 목록, 랜덤 뽑기, 고민에 대한 대답 |
+| `src/Daehuni.java` | 대훈이: 답변 목록, 랜덤 뽑기 |
+| `src/Friend.java` | 대훈이의 부모 클래스: 빈칸이면 다시 물어보고, 아니면 답을 돌려준다 |
+| `src/Counselor.java` | 대훈이가 구현하는 인터페이스: `reply()` 약속 |
 | `test/DaehuniTest.java` | JUnit 없이 돌아가는 테스트 |
